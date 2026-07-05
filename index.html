@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f9fc">
+<title>Контроль дизайна · Линия 1</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="update-banner" class="update-banner hidden">
+  Доступно обновление приложения
+  <button id="update-reload">Обновить</button>
+</div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="dot-icon">◎</span>
+    <div>
+      <div class="line-title">Линия 1</div>
+      <div class="line-sub">Контроль дизайна банок</div>
+    </div>
+  </div>
+  <div id="status-pill" class="status-pill status-active">
+    <span class="pulse"></span> Контроль активен
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="sidebar">
+    <section>
+      <p class="label">Текущий дизайн</p>
+      <div class="current-design-card">
+        <div class="cd-name" id="current-design-id">—</div>
+        <div class="cd-sub" id="current-design-name">Дизайн не выбран</div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Выбрать дизайн</p>
+      <select id="design-select"></select>
+      <button id="btn-select" class="btn">Выбрать и начать контроль</button>
+      <button id="btn-rebuild" class="btn btn-outline">⟳ Пересоздать эталон</button>
+    </section>
+
+    <section>
+      <p class="label">Новый дизайн</p>
+      <input id="new-design-number" type="text" placeholder="Номер дизайна (например R10827B)">
+      <input id="new-design-name" type="text" placeholder="Название">
+      <button id="btn-new" class="btn btn-accent">+ Начать накопление эталона</button>
+    </section>
+
+    <section class="speed-block">
+      <p class="label">Скорость линии</p>
+      <div class="speed-value"><span id="speed-num">2 840</span> <span class="unit">банок/мин</span></div>
+    </section>
+  </aside>
+
+  <section class="main">
+
+    <div id="accumulation-panel" class="accumulation-panel hidden">
+      <div class="acc-title">Накопление эталона — <span id="acc-design-label"></span></div>
+      <div class="acc-bar-track"><div id="acc-bar-fill" class="acc-bar-fill"></div></div>
+      <div class="acc-info"><span id="acc-seconds">0</span> сек · банок распознано: <span id="acc-count">0</span></div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <p class="m-label">Проверено за смену</p>
+        <p class="m-value" id="metric-checked">0</p>
+      </div>
+      <div class="metric metric-warn">
+        <p class="m-label">Требуют внимания</p>
+        <p class="m-value" id="metric-warn">0</p>
+      </div>
+      <div class="metric metric-danger">
+        <p class="m-label">Чужой дизайн</p>
+        <p class="m-value" id="metric-danger">0</p>
+      </div>
+    </div>
+
+    <div id="alert-box" class="alert-box hidden">
+      <div class="alert-thumb"></div>
+      <div class="alert-text">
+        <div class="alert-title" id="alert-title">Обнаружен чужой дизайн</div>
+        <div class="alert-sub" id="alert-sub"></div>
+      </div>
+      <button id="btn-confirm-alert" class="btn btn-danger-outline">Подтвердить</button>
+    </div>
+
+    <p class="label">Журнал событий</p>
+    <div id="log-list" class="log-list"></div>
+
+  </section>
+</main>
+
+<footer class="demo-footer">
+  Демо-режим · данные локальные, без подключения к Supabase
+</footer>
+
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
